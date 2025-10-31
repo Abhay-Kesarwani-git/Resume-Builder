@@ -1,9 +1,21 @@
-//controller for enhacing a resume's professional summary
-//POST : /api/ai/enchance-pro-sum
+/**
+ * @fileoverview This file contains the AI controller, which handles AI-powered resume enhancements.
+ * @module controllers/AIController
+ */
 
 import openai from "../configs/openAI.js";
 import Resume from "../models/Resume.js";
 
+/**
+ * Enhances a professional summary using an AI model.
+ * @async
+ * @function enchanceProfessinalSummary
+ * @param {object} req - The Express request object.
+ * @param {object} req.body - The request body.
+ * @param {string} req.body.userContent - The professional summary to be enhanced.
+ * @param {object} res - The Express response object.
+ * @returns {Promise<object>} A JSON response containing the enhanced summary or an error message.
+ */
 export const enchanceProfessinalSummary = async(req,res) => {
     try {
         const {userContent} = req.body;
@@ -30,7 +42,16 @@ export const enchanceProfessinalSummary = async(req,res) => {
     }
 }
 
-
+/**
+ * Enhances a job description using an AI model.
+ * @async
+ * @function enchanceJobDesc
+ * @param {object} req - The Express request object.
+ * @param {object} req.body - The request body.
+ * @param {string} req.body.userContent - The job description to be enhanced.
+ * @param {object} res - The Express response object.
+ * @returns {Promise<object>} A JSON response containing the enhanced job description or an error message.
+ */
 export const enchanceJobDesc = async(req,res) => {
     try {
         const {userContent} = req.body;
@@ -57,10 +78,17 @@ export const enchanceJobDesc = async(req,res) => {
     }
 }
 
-
-//controller for uploading a resume to the database 
-//POST : /api/ai/upload-resume
-
+/**
+ * Uploads a resume to the database by extracting data from the provided text.
+ * @async
+ * @function uploadResume
+ * @param {object} req - The Express request object.
+ * @param {object} req.body - The request body.
+ * @param {string} req.body.resumeText - The resume text to be parsed.
+ * @param {string} req.body.title - The title of the resume.
+ * @param {object} res - The Express response object.
+ * @returns {Promise<object>} A JSON response containing the new resume's ID or an error message.
+ */
 export const uploadResume = async(req,res) => {
     try {
         const {resumeText , title} = req.body;

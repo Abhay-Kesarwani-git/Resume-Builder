@@ -1,10 +1,19 @@
+/**
+ * @fileoverview This file contains the user controller, which handles user registration, login, and data retrieval.
+ * @module controllers/UserController
+ */
+
 import User from "../models/User.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import Resume from "../models/Resume.js";
 
-
-
+/**
+ * Generates a JWT token for a given user ID.
+ * @function generateToken
+ * @param {string} userId - The user ID to generate a token for.
+ * @returns {string} The generated JWT token.
+ */
 const generateToken = (userId) => {
     const token = jwt.sign({userId}, process.env.JWT_SECRET, {
         expiresIn: '7d',
@@ -12,7 +21,18 @@ const generateToken = (userId) => {
     return token;
 }
 
-//POST /api/users/register
+/**
+ * Registers a new user.
+ * @async
+ * @function registerUser
+ * @param {object} req - The Express request object.
+ * @param {object} req.body - The request body.
+ * @param {string} req.body.name - The user's name.
+ * @param {string} req.body.email - The user's email.
+ * @param {string} req.body.password - The user's password.
+ * @param {object} res - The Express response object.
+ * @returns {Promise<object>} A JSON response containing a success message, token, and user data, or an error message.
+ */
 export const registerUser = async (req, res) => {
   try{
     const { name, email, password } = req.body;
@@ -49,8 +69,17 @@ export const registerUser = async (req, res) => {
 
 }
 
-
-//POST /api/users/login
+/**
+ * Logs in a user.
+ * @async
+ * @function loginUser
+ * @param {object} req - The Express request object.
+ * @param {object} req.body - The request body.
+ * @param {string} req.body.email - The user's email.
+ * @param {string} req.body.password - The user's password.
+ * @param {object} res - The Express response object.
+ * @returns {Promise<object>} A JSON response containing a success message, token, and user data, or an error message.
+ */
 export const loginUser = async (req, res) => {
   try{
     const { email, password } = req.body;
@@ -77,7 +106,14 @@ export const loginUser = async (req, res) => {
   }
 }
 
-//GET /api/users/data
+/**
+ * Retrieves a user's data.
+ * @async
+ * @function getUserData
+ * @param {object} req - The Express request object.
+ * @param {object} res - The Express response object.
+ * @returns {Promise<object>} A JSON response containing the user's data or an error message.
+ */
 export const getUserData = async (req, res) => {
     try{    
         const userId = req.userId;
@@ -93,11 +129,14 @@ export const getUserData = async (req, res) => {
     }
 }
 
-
-//Controlles for getting user resume data and updating resume data can be added here in future
-
-//GET /api/users/resume
-
+/**
+ * Retrieves a user's resume data.
+ * @async
+ * @function getUserResume
+ * @param {object} req - The Express request object.
+ * @param {object} res - The Express response object.
+ * @returns {Promise<object>} A JSON response containing the user's resume data or an error message.
+ */
 export const getUserResume = async (req, res) => {
     try{    
         const userId = req.userId;

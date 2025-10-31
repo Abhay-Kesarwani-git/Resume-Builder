@@ -1,3 +1,9 @@
+/**
+ * @fileoverview This file contains the main entry point for the server application.
+ * It sets up the Express server, connects to the database, and defines the routes.
+ * @module server
+ */
+
 import expresss from 'express';
 import cors from 'cors';
 import 'dotenv/config'

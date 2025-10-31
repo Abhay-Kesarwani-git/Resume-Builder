@@ -1,8 +1,20 @@
-//controllers for contacting resume data
-//GET /api/resume/creare
+/**
+ * @fileoverview This file contains the resume controller, which handles creating, deleting, and updating resume data.
+ * @module controllers/resumeController
+ */
 
 import Resume from "../models/Resume.js";
 
+/**
+ * Creates a new resume for the authenticated user.
+ * @async
+ * @function createResume
+ * @param {object} req - The Express request object.
+ * @param {object} req.body - The request body.
+ * @param {string} req.body.title - The title of the new resume.
+ * @param {object} res - The Express response object.
+ * @returns {Promise<object>} A JSON response containing a success message and the new resume data.
+ */
 export const createResume = async (req, res) => {
     try{    
         const userId = req.userId;
@@ -18,8 +30,16 @@ export const createResume = async (req, res) => {
     }
 }       
 
-//controller to delete resume
-//DELETE /api/resume/:id
+/**
+ * Deletes a resume by its ID.
+ * @async
+ * @function deleteResume
+ * @param {object} req - The Express request object.
+ * @param {object} req.params - The route parameters.
+ * @param {string} req.params.id - The ID of the resume to delete.
+ * @param {object} res - The Express response object.
+ * @returns {Promise<object>} A JSON response containing a success message or an error.
+ */
 export const deleteResume = async (req, res) => {
     try{    
         const userId = req.userId;
@@ -39,8 +59,16 @@ export const deleteResume = async (req, res) => {
     }
 }
 
-//Get user resumes by ID
-//GET /api/resume/get
+/**
+ * Retrieves a resume by its ID for the authenticated user.
+ * @async
+ * @function getResumeByUserId
+ * @param {object} req - The Express request object.
+ * @param {object} req.params - The route parameters.
+ * @param {string} req.params.resumeId - The ID of the resume to retrieve.
+ * @param {object} res - The Express response object.
+ * @returns {Promise<object>} A JSON response containing the resume data or an error message.
+ */
 export const getResumeByUserId = async (req, res) => {
   try {
     const userId = req.userId;
@@ -82,11 +110,16 @@ export const getResumeByUserId = async (req, res) => {
   }
 };
 
-
-// Get Resume by public ID 
-
-//Get : /api/resume/public
-
+/**
+ * Retrieves a public resume by its ID.
+ * @async
+ * @function getResumeByPublicId
+ * @param {object} req - The Express request object.
+ * @param {object} req.params - The route parameters.
+ * @param {string} req.params.resumeId - The ID of the resume to retrieve.
+ * @param {object} res - The Express response object.
+ * @returns {Promise<object>} A JSON response containing the resume data or an error message.
+ */
 export const getResumeByPublicId = async (req, res) => {
     try{    
         const { resumeId } = req.params;
@@ -105,9 +138,17 @@ export const getResumeByPublicId = async (req, res) => {
     }
 }
 
-
-//controller to update resume data
-//PUT /api/resume/update
+/**
+ * Updates a resume's data.
+ * @async
+ * @function updateResume
+ * @param {object} req - The Express request object.
+ * @param {object} req.body - The request body.
+ * @param {string} req.body.resumeId - The ID of the resume to update.
+ * @param {object} req.body.resumeData - The new data for the resume.
+ * @param {object} res - The Express response object.
+ * @returns {Promise<object>} A JSON response containing a success message and the updated resume data.
+ */
 export const updateResume = async (req, res) => {
   try {
     const userId = req.userId;

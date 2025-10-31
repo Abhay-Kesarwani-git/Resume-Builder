@@ -1,6 +1,19 @@
-import jwt from 'jsonwebtoken';
-import User from '../models/User.js';
+/**
+ * @fileoverview This file contains the authentication middleware.
+ * @module middlewares/authMiddleware
+ */
 
+import jwt from 'jsonwebtoken';
+
+/**
+ * Protects routes by verifying the JWT token.
+ * @async
+ * @function protect
+ * @param {object} req - The Express request object.
+ * @param {object} res - The Express response object.
+ * @param {function} next - The next middleware function.
+ * @returns {Promise<void>} Calls the next middleware function if the token is valid, otherwise sends a 401 response.
+ */
 const protect = async (req, res, next) => {
   // Authorization header names are lowercase in Express
   const authHeader = req.headers.authorization;
